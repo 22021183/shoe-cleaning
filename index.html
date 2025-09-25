@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Big Five Shoes Cleaning Services</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+         :root {
+            --primary: #1e3a8a;
+            --secondary: #6b21a8;
+            --accent: #22d3ee;
+            --background: #f0f4ff;
+            --card-bg: rgba(255, 255, 255, 0.15);
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+        }
+        
+        body {
+            background-image: url('https://th.bing.com/th/id/R.771273c6bdb3dba9f47046a0a36ba42f?rik=wi90FB7F6LmCUA&pid=ImgRaw&r=0');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            font-family: 'Inter', 'system-ui', '-apple-system', sans-serif;
+            min-height: 100vh;
+            color: var(--text-primary);
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .navbar {
+            background: #111827;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hero-section {
+            position: relative;
+            background-image: url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&h=700&q=85');
+            background-size: cover;
+            background-position: center;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(30, 58, 138, 0.4), rgba(107, 33, 168, 0.4));
+        }
+        
+        .input-error {
+            border-color: #ef4444;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+        }
+        
+        .error-message {
+            color: #ef4444;
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+        
+        .service-section {
+            position: relative;
+            background-image: url('https://images.unsplash.com/photo-1605733513597-a8f834bd6461?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=85');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            border-radius: 1.5rem;
+            padding: 2rem;
+        }
+        
+        .why-choose-section {
+            position: relative;
+            background-image: url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=85');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            border-radius: 1.5rem;
+            padding: 2rem;
+        }
+        
+        .testimonials-section {
+            position: relative;
+            background-image: url('https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=85');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            border-radius: 1.5rem;
+            padding: 2rem;
+        }
+        
+        .contact-section {
+            position: relative;
+            background-image: url('https://images.unsplash.com/photo-1595950653106-6c9ebd18f8f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=85');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            border-radius: 1.5rem;
+            padding: 2rem;
+        }
+        
+        .section-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7));
+            border-radius: 1.5rem;
+        }
+        
+        .service-card,
+        .why-choose-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 1.5rem;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            padding: 2rem;
+        }
+        
+        .service-card:hover,
+        .why-choose-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .carousel {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .carousel-inner {
+            display: flex;
+            transition: transform 0.6s ease-in-out;
+        }
+        
+        .carousel-item {
+            min-width: 100%;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            padding: 2rem;
+        }
+        
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--secondary);
+            color: white;
+            padding: 1rem;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.3s ease;
+        }
+        
+        .carousel-nav:hover {
+            background: var(--accent);
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .carousel-prev {
+            left: 1.5rem;
+        }
+        
+        .carousel-next {
+            right: 1.5rem;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            max-width: 700px;
+            width: 90%;
+            box-shadow: 0 12px 50px rgba(0, 0, 0, 0.2);
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            transition: width 0.4s ease;
+        }
+        
+        button {
+            transition: transform 0.2s ease, background 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .gradient-button {
+            background: linear-gradient(to right, var(--primary), var(--accent));
+        }
+        
+        .gradient-button:hover {
+            background: linear-gradient(to right, #1e40af, #06b6d4);
+        }
+        
+        .icon-blue {
+            color: var(--accent);
+        }
+        
+        .icon-red {
+            color: #ef4444;
+        }
+        
+        .animate-icon {
+            transition: transform 0.4s ease;
+        }
+        
+        .animate-icon:hover {
+            transform: rotate(360deg);
+        }
+        
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        input,
+        select {
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        input:focus,
+        select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.3);
+            outline: none;
+        }
+        
+        @media (max-width: 640px) {
+            .hero-section {
+                height: 400px;
+            }
+            .service-card,
+            .why-choose-card {
+                padding: 1.5rem;
+            }
+            .modal-content {
+                padding: 1.5rem;
+            }
+            h1 {
+                font-size: 2.5rem;
+            }
+            .service-section,
+            .why-choose-section,
+            .testimonials-section,
+            .contact-section {
+                background-attachment: scroll;
+            }
+        }
+    </style>
+</head>
+
+<body class="flex flex-col min-h-screen">
+    <!-- Navigation Bar -->
+    <nav class="navbar p-6 text-white" role="navigation" aria-label="Main navigation">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <i class="fas fa-shoe-prints text-3xl icon-blue animate-icon"></i>
+                <h1 class="text-2xl font-bold">Big Five Shoes cleaning service </h1>
+            </div>
+            <div class="flex space-x-6">
+                <a href="#home" onclick="showLanding()" class="hover:text-accent flex items-center text-lg" aria-label="Home"><i class="fas fa-home mr-2 icon-blue animate-icon"></i>Home</a>
+                <a href="#services" class="hover:text-accent flex items-center text-lg" aria-label="Services"><i class="fas fa-cogs mr-2 icon-blue animate-icon"></i>Services</a>
+                <a href="#contact" class="hover:text-accent flex items-center text-lg" aria-label="Contact"><i class="fas fa-phone mr-2 icon-blue animate-icon"></i>Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main-container" class="container mx-auto p-6 max-w-6xl flex-grow" role="main">
+        <!-- Landing Page -->
+        <section id="landing-page" class="fade-in">
+            <header class="hero-section relative">
+                <div class="hero-overlay"></div>
+                <div class="text-center z-10">
+                    <h1 class="text-5xl md:text-7xl font-extrabold mb-4 text-white tracking-tight">Big Five Shoes Cleaning Services</h1>
+                    <p class="text-xl md:text-2xl mb-6 text-white font-medium">Premium, eco-friendly cleaning for your favorite footwear</p>
+                    <button onclick="showRegister()" class="gradient-button text-white px-10 py-4 rounded-xl text-lg shadow-lg flex items-center mx-auto" aria-label="Get Started">
+                        <i class="fas fa-user-plus mr-2 icon-blue animate-icon"></i> Get Started
+                    </button>
+                </div>
+            </header>
+            <section class="text-center my-16 animate-on-scroll service-section relative" id="services" aria-label="Our Services">
+                <div class="section-overlay"></div>
+                <div class="relative z-10">
+                    <h2 class="text-4xl font-semibold text-gray-800 flex items-center justify-center mb-8"><i class="fas fa-cogs mr-2 icon-blue animate-icon"></i>Our Services</h2>
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <article class="service-card p-8">
+                            <i class="fas fa-spray-can text-5xl icon-blue animate-icon mb-6"></i>
+                            <h3 class="text-2xl font-semibold text-gray-800">Basic Cleaning</h3>
+                            <p class="text-gray-600 mt-3">Quick refresh for everyday shoes</p>
+                            <p class="text-accent font-bold mt-4 text-xl">R75</p>
+                        </article>
+                        <article class="service-card p-8">
+                            <i class="fas fa-broom text-5xl icon-blue animate-icon mb-6"></i>
+                            <h3 class="text-2xl font-semibold text-gray-800">Premium Cleaning</h3>
+                            <p class="text-gray-600 mt-3">Deep clean with conditioning</p>
+                            <p class="text-accent font-bold mt-4 text-xl">R100</p>
+                        </article>
+                        <article class="service-card p-8">
+                            <i class="fas fa-tools text-5xl icon-blue animate-icon mb-6"></i>
+                            <h3 class="text-2xl font-semibold text-gray-800">Restoration</h3>
+                            <p class="text-gray-600 mt-3">Full repair and revitalization</p>
+                            <p class="text-accent font-bold mt-4 text-xl">R150</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+            <section class="text-center my-16 animate-on-scroll why-choose-section relative" aria-label="Why Choose Us">
+                <div class="section-overlay"></div>
+                <div class="relative z-10">
+                    <h2 class="text-4xl font-semibold text-gray-800 flex items-center justify-center mb-8"><i class="fas fa-star mr-2 icon-red animate-icon"></i>Why Choose Us</h2>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <article class="why-choose-card p-8">
+                            <i class="fas fa-leaf text-4xl icon-red animate-icon mb-6"></i>
+                            <p class="text-gray-600 text-lg">Eco-friendly cleaning solutions</p>
+                        </article>
+                        <article class="why-choose-card p-8">
+                            <i class="fas fa-users text-4xl icon-red animate-icon mb-6"></i>
+                            <p class="text-gray-600 text-lg">Professional staff with 98% satisfaction rate</p>
+                        </article>
+                    </div>
+                    <p class="text-gray-600 mt-8 max-w-3xl mx-auto text-lg">Trusted by thousands of happy customers. Serving over 5,000 annually with sustainable practices reducing water usage by 30%.</p>
+                </div>
+            </section>
+            <section class="text-center my-16 animate-on-scroll testimonials-section relative" aria-label="Testimonials">
+                <div class="section-overlay"></div>
+                <div class="relative z-10">
+                    <h2 class="text-4xl font-semibold text-gray-800 flex items-center justify-center mb-8"><i class="fas fa-quote-left mr-2 icon-blue animate-icon"></i>Testimonials</h2>
+                    <div class="carousel mt-6 relative">
+                        <div class="carousel-inner">
+                            <article class="carousel-item flex items-start">
+                                <i class="fas fa-user-circle text-4xl icon-blue animate-icon mr-4"></i>
+                                <div>
+                                    <div class="flex">
+                                        <i class="fas fa-star text-yellow-400"></i><i class="fas fa-star text-yellow-400"></i><i class="fas fa-star text-yellow-400"></i><i class="fas fa-star text-yellow-400"></i><i class="fas fa-star text-yellow-400"></i>
+                                    </div>
+                                    <p class="text-gray-600 mt-3 text-lg">"My sneakers look brand new! Amazing service!"</p>
+                                    <p class="font-semibold mt-2 text-accent">- Sarah M.</p>
+                                </div>
+                            </article>
+                            <article class="carousel-item flex items-start">
+                                <i class="fas fa-user-circle text-4xl icon-blue animate-icon mr-4"></i>
+                                <div>
+                                    <div class="flex">
+                                        <i class="fas fa-star text-yellow-400"></i><i class="fas fa-star text-yellow-400"></i><i class="fas fa-star text-yellow-400"></i><i class="fas fa-star text-yellow-400"></i><i class="fas fa-star text-yellow-400"></i>
+                                    </div>
+                                    <p class="text-gray-600 mt-3 text-lg">"Fast, reliable, and eco-friendly. Highly recommend!"</p>
+                                    <p class="font-semibold mt-2 text-accent">- John K.</p>
+                                </div>
+                            </article>
+                            <article class="carousel-item flex items-start">
+                                <i class="fas fa-user-circle text-4xl icon-blue animate-icon mr-4"></i>
+                                <div>
+                                    <div class="flex">
+                                        <i class="fas fa-star text-yellow-400"></i><i class="fas fa-star text-yellow-400"></i><i class="fas fa-star text-yellow-400"></i><i class="fas fa-star text-yellow-400"></i><i class="fas fa-star text-yellow-400"></i>
+                                    </div>
+                                    <p class="text-gray-600 mt-3 text-lg">"Best shoe cleaning service I've ever used!"</p>
+                                    <p class="font-semibold mt-2 text-accent">- Emma L.</p>
+                                </div>
+                            </article>
+                        </div>
+                        <button class="carousel-nav carousel-prev" onclick="moveCarousel(-1)" aria-label="Previous Testimonial">&#10094;</button>
+                        <button class="carousel-nav carousel-next" onclick="moveCarousel(1)" aria-label="Next Testimonial">&#10095;</button>
+                    </div>
+                </div>
+            </section>
+            <section class="my-16 text-center text-gray-700 space-y-6 animate-on-scroll contact-section relative" id="contact" aria-label="Contact Us">
+                <div class="section-overlay"></div>
+                <div class="relative z-10">
+                    <h2 class="text-4xl font-semibold text-gray-800 flex items-center justify-center mb-8"><i class="fas fa-envelope mr-2 icon-red animate-icon"></i>Contact Us</h2>
+                    <p class="text-lg"><i class="fas fa-clock mr-2 icon-blue animate-icon"></i>Operating Hours: Monday - Friday, 10 AM - 4 PM</p>
+                    <p class="text-lg"><i class="fas fa-calendar-times mr-2 icon-red animate-icon"></i>Closed on Weekends and Public Holidays</p>
+                    <p class="text-lg">For more information, call <a href="tel:0712568422" class="text-accent hover:underline" aria-label="Call us"><i class="fas fa-phone mr-1 icon-blue animate-icon"></i>071 256 8422</a> or email <a href="mailto:info@bigfiveshoes.co.za"
+                            class="text-accent hover:underline" aria-label="Email us"><i class="fas fa-envelope mr-1 icon-blue animate-icon"></i>info@bigfiveshoes.co.za</a></p>
+                    <p class="text-sm mt-6"><a href="#" class="text-accent hover:underline" aria-label="Terms and Conditions"><i class="fas fa-file-contract mr-1 icon-blue animate-icon"></i>Terms & Conditions</a> |
+                        <a href="#" class="text-accent hover:underline" aria-label="Privacy Policy"><i class="fas fa-shield-alt mr-1 icon-blue animate-icon"></i>Privacy Policy</a> |
+                        <a href="#" class="text-accent hover:underline" aria-label="Customer Survey"><i class="fas fa-chart-bar mr-1 icon-blue animate-icon"></i>Customer Survey</a>
+                    </p>
+                </div>
+            </section>
+        </section>
+
+        <!-- Register Form -->
+        <section id="register-form" class="hidden fade-in bg-white p-10 rounded-2xl shadow-2xl max-w-lg mx-auto" role="form" aria-label="Register Form">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center flex items-center justify-center"><i class="fas fa-user-plus mr-2 icon-blue animate-icon"></i>Register</h2>
+            <div class="progress-bar mb-6">
+                <div class="progress-fill" style="width: 33%"></div>
+            </div>
+            <p id="registerSuccess" class="text-green-600 hidden mb-6 text-center">Registration successful! Please sign in.</p>
+            <form id="registerForm" onsubmit="register(event)">
+                <input type="hidden" name="csrf_token" value="mock-csrf-token">
+                <div class="mb-6 relative">
+                    <label class="block text-gray-700 font-medium flex items-center text-lg"><i class="fas fa-user mr-2 icon-blue animate-icon"></i>Full Name</label>
+                    <input type="text" id="regFullName" class="w-full px-5 py-3 border rounded-lg focus:outline-none pl-12 text-lg" required aria-required="true" aria-describedby="regFullNameError">
+                    <p id="regFullNameError" class="error-message hidden"></p>
+                </div>
+                <div class="mb-6 relative">
+                    <label class="block text-gray-700 font-medium flex items-center text-lg"><i class="fas fa-envelope mr-2 icon-blue animate-icon"></i>Email (Username)</label>
+                    <input type="email" id="regUsername" class="w-full px-5 py-3 border rounded-lg focus:outline-none pl-12 text-lg" required aria-required="true" aria-describedby="regUsernameError">
+                    <p id="regUsernameError" class="error-message hidden"></p>
+                </div>
+                <div class="mb-6 relative">
+                    <label class="block text-gray-700 font-medium flex items-center text-lg"><i class="fas fa-phone mr-2 icon-blue animate-icon"></i>Phone Number</label>
+                    <input type="tel" id="regPhone" class="w-full px-5 py-3 border rounded-lg focus:outline-none pl-12 text-lg" required aria-required="true" aria-describedby="regPhoneError">
+                    <p id="regPhoneError" class="error-message hidden"></p>
+                </div>
+                <div class="mb-6 relative">
+                    <label class="block text-gray-700 font-medium flex items-center text-lg"><i class="fas fa-lock mr-2 icon-red animate-icon"></i>Password</label>
+                    <input type="password" id="regPassword" class="w-full px-5 py-3 border rounded-lg focus:outline-none pl-12 text-lg" required aria-required="true" aria-describedby="regPasswordError">
+                    <p id="regPasswordError" class="error-message hidden"></p>
+                </div>
+                <div class="mb-6 relative">
+                    <label class="block text-gray-700 font-medium flex items-center text-lg"><i class="fas fa-lock mr-2 icon-red animate-icon"></i>Confirm Password</label>
+                    <input type="password" id="regConfirmPassword" class="w-full px-5 py-3 border rounded-lg focus:outline-none pl-12 text-lg" required aria-required="true" aria-describedby="regConfirmPasswordError">
+                    <p id="regConfirmPasswordError" class="error-message hidden"></p>
+                </div>
+                <div class="mb-6 relative">
+                    <label class="block text-gray-700 font-medium flex items-center text-lg"><i class="fas fa-question-circle mr-2 icon-blue animate-icon"></i>CAPTCHA: What is 2 + 3?</label>
+                    <input type="number" id="captcha" class="w-full px-5 py-3 border rounded-lg focus:outline-none pl-12 text-lg" required aria-required="true" aria-describedby="captchaError">
+                    <p id="captchaError" class="error-message hidden"></p>
+                </div>
+                <button type="submit" class="w-full gradient-button text-white py-4 rounded-xl text-lg shadow-lg flex items-center justify-center" aria-label="Register"><i class="fas fa-user-plus mr-2 icon-blue animate-icon"></i>Register</button>
+                <button type="button" onclick="showLogin()" class="w-full mt-4 text-accent hover:underline text-lg flex items-center justify-center" aria-label="Already have an account? Login"><i class="fas fa-sign-in-alt mr-2 icon-blue animate-icon"></i>Already have an account? Login</button>
+                <button type="button" onclick="showLanding()" class="w-full mt-2 text-accent hover:underline text-lg flex items-center justify-center" aria-label="Back to Home"><i class="fas fa-home mr-2 icon-blue animate-icon"></i>Back to Home</button>
+            </form>
+        </section>
+
+        <!-- Login Form -->
+        <section id="login-form" class="hidden fade-in bg-white p-10 rounded-2xl shadow-2xl max-w-lg mx-auto" role="form" aria-label="Login Form">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center flex items-center justify-center"><i class="fas fa-sign-in-alt mr-2 icon-blue animate-icon"></i>Sign In</h2>
+            <div class="progress-bar mb-6">
+                <div class="progress-fill" style="width: 66%"></div>
+            </div>
+            <form id="loginForm" onsubmit="login(event)">
+                <input type="hidden" name="csrf_token" value="mock-csrf-token">
+                <div class="mb-6">
+                    <label class="block text-gray-700 font-medium flex items-center text-lg"><i class="fas fa-user-tag mr-2 icon-blue animate-icon"></i>Role</label>
+                    <div class="flex space-x-6">
+                        <label class="flex items-center"><input type="radio" name="role" value="customer" checked class="mr-2 h-5 w-5" aria-label="Customer"> <i class="fas fa-user mr-1 icon-blue animate-icon"></i>Customer</label>
+                        <label class="flex items-center"><input type="radio" name="role" value="admin" class="mr-2 h-5 w-5" aria-label="Admin"> <i class="fas fa-user-shield mr-1 icon-blue animate-icon"></i>Admin</label>
+                    </div>
+                </div>
+                <div class="mb-6 relative">
+                    <label class="block text-gray-700 font-medium flex items-center text-lg"><i class="fas fa-envelope mr-2 icon-blue animate-icon"></i>Email (Username)</label>
+                    <input type="email" id="loginUsername" class="w-full px-5 py-3 border rounded-lg focus:outline-none pl-12 text-lg" required aria-required="true" aria-describedby="loginUsernameError">
+                    <p id="loginUsernameError" class="error-message hidden"></p>
+                </div>
+                <div class="mb-6 relative">
+                    <label class="block text-gray-700 font-medium flex items-center text-lg"><i class="fas fa-lock mr-2 icon-red animate-icon"></i>Password</label>
+                    <input type="password" id="loginPassword" class="w-full px-5 py-3 border rounded-lg focus:outline-none pl-12 text-lg" required aria-required="true" aria-describedby="loginPasswordError">
+                    <p id="loginPasswordError" class="error-message hidden"></p>
+                </div>
+                <div class="mb-6 relative">
+                    <label class="block text-gray-700 font-medium flex items-center text-lg"><i class="fas fa-question-circle mr-2 icon-blue animate-icon"></i>CAPTCHA: What is 5 + 4?</label>
+                    <input type="number" id="loginCaptcha" class="w-full px-5 py-3 border rounded-lg focus:outline-none pl-12 text-lg" required aria-required="true" aria-describedby="loginCaptchaError">
+                    <p id="loginCaptchaError" class="error-message hidden"></p>
+                </div>
+                <button type="submit" class="w-full gradient-button text-white py-4 rounded-xl text-lg shadow-lg flex items-center justify-center" aria-label="Sign In"><i class="fas fa-sign-in-alt mr-2 icon-blue animate-icon"></i>Sign In</button>
+                <button type="button" onclick="forgotPassword()" class="w-full mt-4 text-red-600 hover:underline text-lg flex items-center justify-center" aria-label="Forgot Password"><i class="fas fa-key mr-2 icon-red animate-icon"></i>Forgot Password?</button>
+                <button type="button" onclick="showRegister()" class="w-full mt-2 text-accent hover:underline text-lg flex items-center justify-center" aria-label="Need an account? Register"><i class="fas fa-user-plus mr-2 icon-blue animate-icon"></i>Need an account? Register</button>
+                <button type="button" onclick="showLanding()" class="w-full mt-2 text-accent hover:underline text-lg flex items-center justify-center" aria-label="Back to Home"><i class="fas fa-home mr-2 icon-blue animate-icon"></i>Back to Home</button>
+            </form>
+        </section>
+
+        <!-- Customer Dashboard -->
+        <section id="customer-dashboard" class="hidden fade-in bg-white p-10 rounded-2xl shadow-2xl max-w-lg mx-auto" role="region" aria-label="Customer Dashboard">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center flex items-center justify-center"><i class="fas fa-tachometer-alt mr-2 icon-blue animate-icon"></i>Customer Dashboard</h2>
+            <div class="progress-bar mb-6">
+                <div class="progress-fill" style="width: 100%"></div>
+            </div>
+            <div class="mb-6 text-center text-gray-600 flex items-center justify-center text-lg"><i class="fas fa-user mr-2 icon-blue animate-icon"></i>Logged in as: <span id="currentUser" class="font-semibold"></span></div>
+            <div class="mb-6 text-center text-gray-600 flex items-center justify-center text-lg"><i class="fas fa-star mr-2 text-yellow-400 animate-icon"></i>Loyalty Points: <span id="loyaltyPoints" class="font-semibold"></span></div>
+
+            <!-- Profile Management -->
+            <div class="mb-10">
+                <h3 class="text-2xl font-semibold text-gray-800 mb-6 flex items-center"><i class="fas fa-user-edit mr-2 icon-blue animate-icon"></i>Your Profile</h3>
+                <form id="profileForm" onsubmit="updateProfile(event)">
+                    <input type="hidden" name="csrf_token" value="mock-csrf-token">
+                    <div class="mb-6 relative">
+                        <label class="block text-gray-700 font-medium flex items-center text-lg"><i class="fas fa-user mr-2 icon-blue animate-icon"></i>Full Name</label>
+                        <input type="text" id="profileFullName" class="w-full px-5 py-3 border rounded-lg focus:outline-none pl-12 text-lg" required aria-required="true" aria-describedby="profileFullNameError">
+                        <p id="profileFullNameError" class="error-message hidden"></p>
+                    </div>
+                    <div class="mb-6 relative">
+                        <label class="block text-gray-700 font-medium flex items-center text-lg"><i class="fas fa-phone mr-2 icon-blue animate-icon"></i>Phone Number</label>
+                        <input type="tel" id="profilePhone" class="w-full px-5 py-3 border rounded-lg focus:outline-none pl-12 text-lg" required aria-required="true" aria-describedby="profilePhoneError">
+                        <p id="profilePhoneError" class="error-message hidden"></p>
+                    </div>
+                    <button type="submit" class="w-full gradient-button text-white py-4 rounded-xl text-lg shadow-lg flex items-center justify-center" aria-label="Update Profile"><i class="fas fa-save mr-2 icon-blue animate-icon"></i>Update Profile</button>
+                </form>
+            </div>
+
+            <!-- Booking Form -->
+            <div class="mb-10" id="booking-section">
+                <h3 class="text-2xl font-semibold text-gray-800 mb-6 flex items-center"><i class="fas fa-calendar-plus mr-2 icon-blue animate-icon"></i>Book a Service</h3>
+                <form id="bookingForm" onsubmit="bookService(event)">
+                    <input type="hidden" name="csrf_token" value="mock-csrf-token">
+                    <div class="mb-6 relative">
+                        <label class="block text-gray-700 font-medium flex items-center text-lg"><i class="fas fa-user mr-2 icon-blue animate-icon"></i>Full Name</label>
+                        <input type="text" id="fullName" class="w-full px-5 py-3 border rounded-lg focus:outline-none pl-12 text-lg" required aria-required="true" aria-describedby="fullNameError">
+                        <p id="fullNameError" class="error-message hidden"></p>
+                    </div>
+                    <div class="mb-6 relative">
+                        <label class="block text-gray-700 font-medium flex items-center text-lg"><i class="fas fa-phone mr-2 icon-blue animate-icon"></i>Phone Number</label>
+                        <input type="tel" id="phoneNumber" class="w-full px-5 py-3 border rounded-lg focus:outline-none pl-12 text-lg" required aria-required="true" aria-describedby="phoneNumberError">
+                        <p id="phoneNumberError" class="error-message hidden"></p>
+                    </div>
+                    <div class="mb-6 relative">
+                        <label class="block text-gray-700 font-medium flex items-center text-lg"><i class="fas fa-cogs mr-2 icon-blue animate-icon"></i>Service Type</label>
+                        <select id="serviceType" class="w-full px-5 py-3 border rounded-lg focus:outline-none pl-12 text-lg" required aria-required="true">
+                            <option value="Basic Cleaning">Basic Cleaning - R75</option>
+                            <option value="Premium Cleaning">Premium Cleaning - R100</option>
+                            <option value="Restoration">Restoration - R150</option>
+                        </select>
+                    </div>
+                    <div class="mb-6 relative">
+                        <label class="block text-gray-700 font-medium flex items-center text-lg"><i class="fas fa-truck mr-2 icon-blue animate-icon"></i>Delivery Option</label>
+                        <div class="flex space-x-6">
+                            <label class="flex items-center"><input type="radio" name="deliveryOption" value="store" checked class="mr-2 h-5 w-5" aria-label="Bring to store"> <i class="fas fa-store mr-1 icon-blue animate-icon"></i>Bring to store</label>
+                            <label class="flex items-center"><input type="radio" name="deliveryOption" value="home" class="mr-2 h-5 w-5" aria-label="Home collection"> <i class="fas fa-home mr-1 icon-blue animate-icon"></i>Home collection (+R15)</label>
+                        </div>
+                    </div>
+                    <div id="addressSection" class="mb-6 relative hidden">
+                        <label class="block text-gray-700 font-medium flex items-center text-lg"><i class="fas fa-map-marker-alt mr-2 icon-blue animate-icon"></i>Address</label>
+                        <input type="text" id="address" class="w-full px-5 py-3 border rounded-lg focus:outline-none pl-12 text-lg" aria-describedby="addressError">
+                        <p id="addressError" class="error-message hidden"></p>
+                    </div>
+                    <div class="mb-6 relative">
+                        <label class="block text-gray-700 font-medium flex items-center text-lg"><i class="fas fa-calendar mr-2 icon-red animate-icon"></i>Preferred Date</label>
+                        <input type="date" id="preferredDate" class="w-full px-5 py-3 border rounded-lg focus:outline-none pl-12 text-lg" required min="2025-09-25" aria-required="true" aria-describedby="preferredDateError">
+                        <p id="preferredDateError" class="error-message hidden"></p>
+                    </div>
+                    <button type="submit" class="w-full gradient-button text-white py-4 rounded-xl text-lg shadow-lg flex items-center justify-center" aria-label="Book Now"><i class="fas fa-calendar-plus mr-2 icon-blue animate-icon"></i>Book Now</button>
+                    <button type="button" class="w-full mt-4 bg-gray-600 text-white py-4 rounded-xl text-lg shadow-lg flex items-center justify-center" aria-label="Proceed to Payment" disabled><i class="fas fa-credit-card mr-2 icon-blue animate-icon"></i>Proceed to Payment (Coming Soon)</button>
+                </form>
+            </div>
+
+            <!-- Booking History -->
+            <div>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-6 flex items-center"><i class="fas fa-history mr-2 icon-red animate-icon"></i>Your Booking History</h3>
+                <div id="user-bookings-list" class="space-y-6"></div>
+            </div>
+
+            <button type="button" onclick="logout()" class="w-full mt-10 bg-red-600 text-white py-4 rounded-xl text-lg shadow-lg flex items-center justify-center" aria-label="Logout"><i class="fas fa-sign-out-alt mr-2 icon-red animate-icon"></i>Logout</button>
+        </section>
+
+        <!-- Admin Panel -->
+        <section id="admin-panel" class="hidden fade-in bg-white p-10 rounded-2xl shadow-2xl" role="region" aria-label="Admin Panel">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center flex items-center justify-center"><i class="fas fa-user-shield mr-2 icon-red animate-icon"></i>Admin Panel</h2>
+            <div class="mb-6 text-center text-gray-600 flex items-center justify-center text-lg"><i class="fas fa-user mr-2 icon-blue animate-icon"></i>Logged in as: <span id="currentAdmin" class="font-semibold"></span></div>
+
+            <!-- Analytics Summary -->
+            <div class="mb-10 p-8 bg-white rounded-2xl shadow-lg">
+                <h3 class="text-2xl font-semibold text-gray-800 mb-6 flex items-center"><i class="fas fa-chart-bar mr-2 icon-blue animate-icon"></i>Analytics</h3>
+                <p id="total-bookings" class="text-gray-700 flex items-center mb-6 text-lg"><i class="fas fa-calendar mr-2 icon-blue animate-icon"></i></p>
+                <p id="total-revenue" class="text-gray-700 flex items-center mb-6 text-lg"><i class="fas fa-dollar-sign mr-2 icon-blue animate-icon"></i></p>
+                <div class="chart-container">
+                    <canvas id="bookingChart"></canvas>
+                </div>
+                <div class="chart-container mt-6">
+                    <canvas id="revenueTrendChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Bookings List -->
+            <div>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-6 flex items-center"><i class="fas fa-list mr-2 icon-blue animate-icon"></i>Bookings List</h3>
+                <div id="bookings-list" class="space-y-6 mb-10"></div>
+            </div>
+
+            <button onclick="downloadBookingsCSV()" class="w-full gradient-button text-white py-4 rounded-xl text-lg shadow-lg mb-4 flex items-center justify-center" aria-label="Download Bookings CSV"><i class="fas fa-download mr-2 icon-blue animate-icon"></i>Download Bookings CSV</button>
+            <button onclick="downloadAnalyticsPDF()" class="w-full bg-red-600 text-white py-4 rounded-xl text-lg shadow-lg mb-4 flex items-center justify-center" aria-label="Download Analytics PDF"><i class="fas fa-file-pdf mr-2 icon-red animate-icon"></i>Download Analytics PDF</button>
+            <button onclick="logout()" class="w-full bg-red-600 text-white py-4 rounded-xl text-lg shadow-lg flex items-center justify-center" aria-label="Logout"><i class="fas fa-sign-out-alt mr-2 icon-red animate-icon"></i>Logout</button>
+        </section>
+
+        <!-- Booking Confirmation Modal -->
+        <div id="bookingModal" class="modal" role="dialog" aria-label="Booking Confirmation">
+            <div class="modal-content">
+                <h3 class="text-2xl font-semibold text-gray-800 mb-6 flex items-center"><i class="fas fa-check-circle mr-2 text-green-600 animate-icon"></i>Booking Confirmation</h3>
+                <div id="bookingDetails" class="text-lg"></div>
+                <button onclick="closeModal()" class="mt-6 gradient-button text-white py-3 px-6 rounded-xl text-lg shadow-lg flex items-center justify-center" aria-label="Close"><i class="fas fa-times mr-2 icon-blue animate-icon"></i>Close</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white p-8 mt-auto" role="contentinfo">
+        <div class="container mx-auto text-center">
+            <p class="text-lg">&copy; 2025 Big Five Shoes Cleaning Services. All rights reserved.</p>
+            <div class="flex justify-center space-x-8 mt-6">
+                <a href="#" class="hover:text-accent text-xl" aria-label="Facebook"><i class="fab fa-facebook-f icon-blue animate-icon"></i></a>
+                <a href="#" class="hover:text-accent text-xl" aria-label="Twitter"><i class="fab fa-twitter icon-blue animate-icon"></i></a>
+                <a href="#" class="hover:text-accent text-xl" aria-label="Instagram"><i class="fab fa-instagram icon-blue animate-icon"></i></a>
+                <a href="#" class="text-accent hover:underline text-lg flex items-center" aria-label="Customer Survey"><i class="fas fa-chart-bar mr-1 icon-blue animate-icon"></i>Survey</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let users = JSON.parse(localStorage.getItem('users')) || [];
+        let bookings = JSON.parse(localStorage.getItem('bookings')) || [];
+        let currentUser = null;
+        let sessionTimeout;
+        let loyaltyPoints = JSON.parse(localStorage.getItem('loyaltyPoints')) || {};
+        let carouselIndex = 0;
+
+        const prices = {
+            "Basic Cleaning": 75,
+            "Premium Cleaning": 100,
+            "Restoration": 150
+        };
+
+        const translations = {
+            en: {
+                welcome: "Welcome to Big Five Shoes Cleaning Services",
+                bookNow: "Book Now",
+                logout: "Logout"
+            },
+            af: {
+                welcome: "Welkom by Big Five Skoene Skoonmaak Dienste",
+                bookNow: "Boek Nou",
+                logout: "Teken Uit"
+            }
+        };
+
+        let currentLang = 'en';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            console.log(`Language set to ${lang}`);
+        }
+
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        function hideAllSections() {
+            document.getElementById('landing-page').classList.add('hidden');
+            document.getElementById('register-form').classList.add('hidden');
+            document.getElementById('login-form').classList.add('hidden');
+            document.getElementById('customer-dashboard').classList.add('hidden');
+            document.getElementById('admin-panel').classList.add('hidden');
+        }
+
+        function showLanding() {
+            hideAllSections();
+            document.getElementById('landing-page').classList.remove('hidden');
+            resetSessionTimeout();
+            startCarousel();
+            triggerScrollAnimations();
+        }
+
+        function showRegister() {
+            hideAllSections();
+            document.getElementById('register-form').classList.remove('hidden');
+            document.getElementById('registerSuccess').classList.add('hidden');
+            clearErrors();
+            document.getElementById('regFullName').focus();
+        }
+
+        function showLogin(email = '') {
+            hideAllSections();
+            document.getElementById('login-form').classList.remove('hidden');
+            document.getElementById('loginUsername').value = email;
+            clearErrors();
+            document.getElementById('loginUsername').focus();
+        }
+
+        function showCustomerDashboard() {
+            hideAllSections();
+            document.getElementById('customer-dashboard').classList.remove('hidden');
+            document.getElementById('currentUser').textContent = currentUser.username;
+            document.getElementById('profileFullName').value = currentUser.fullName;
+            document.getElementById('profilePhone').value = currentUser.phone;
+            document.getElementById('fullName').value = currentUser.fullName;
+            document.getElementById('phoneNumber').value = currentUser.phone;
+            document.getElementById('loyaltyPoints').textContent = loyaltyPoints[currentUser.username] || 0;
+            displayUserBookings();
+            clearErrors();
+            resetSessionTimeout();
+            document.getElementById('booking-section').scrollIntoView({
+                behavior: 'smooth'
+            });
+            document.getElementById('fullName').focus();
+        }
+
+        function showAdminPanel() {
+            hideAllSections();
+            document.getElementById('admin-panel').classList.remove('hidden');
+            document.getElementById('currentAdmin').textContent = currentUser.username;
+            displayBookings();
+            displayAnalytics();
+            resetSessionTimeout();
+        }
+
+        function clearErrors() {
+            document.querySelectorAll('.error-message').forEach(el => {
+                el.classList.add('hidden');
+                el.textContent = '';
+            });
+            document.querySelectorAll('input').forEach(el => el.classList.remove('input-error'));
+        }
+
+        function showError(inputId, message) {
+            const input = document.getElementById(inputId);
+            const error = document.getElementById(`${inputId}Error`);
+            input.classList.add('input-error');
+            error.textContent = message;
+            error.classList.remove('hidden');
+        }
+
+        function sanitizeInput(input) {
+            const div = document.createElement('div');
+            div.textContent = input;
+            return div.innerHTML.replace(/[<>&"']/g, '');
+        }
+
+        function validateEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        function validatePhone(phone) {
+            return /^\+?\d{10,15}$/.test(phone);
+        }
+
+        function validatePassword(password) {
+            return password.length >= 8 && /[A-Z]/.test(password) && /[0-9]/.test(password);
+        }
+
+        function validateName(name) {
+            return /^[A-Za-z\s]{2,50}$/.test(name);
+        }
+
+        function validateAddress(address) {
+            return address.length >= 10;
+        }
+
+        function hashPassword(password) {
+            return btoa(password);
+        }
+
+        function generatePassword() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            let password = '';
+            for (let i = 0; i < 10; i++) {
+                password += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            if (!validatePassword(password)) {
+                return generatePassword();
+            }
+            return password;
+        }
+
+        function resetSessionTimeout() {
+            clearTimeout(sessionTimeout);
+            sessionTimeout = setTimeout(() => {
+                if (currentUser) {
+                    alert('Session expired due to inactivity. Please log in again.');
+                    logout();
+                }
+            }, 30 * 60 * 1000);
+            document.removeEventListener('mousemove', resetSessionTimeout);
+            document.removeEventListener('keypress', resetSessionTimeout);
+            document.addEventListener('mousemove', debounce(resetSessionTimeout, 1000));
+            document.addEventListener('keypress', debounce(resetSessionTimeout, 1000));
+        }
+
+        function startCarousel() {
+            const carousel = document.querySelector('.carousel-inner');
+            carouselIndex = 0;
+            setInterval(() => {
+                carouselIndex = (carouselIndex + 1) % 3;
+                carousel.style.transform = `translateX(-${carouselIndex * 100}%)`;
+            }, 5000);
+        }
+
+        function moveCarousel(direction) {
+            const carousel = document.querySelector('.carousel-inner');
+            carouselIndex = (carouselIndex + direction + 3) % 3;
+            carousel.style.transform = `translateX(-${carouselIndex * 100}%)`;
+        }
+
+        function showModal(booking) {
+            const modal = document.getElementById('bookingModal');
+            const details = document.getElementById('bookingDetails');
+            let statusDisplay = booking.status;
+            if (booking.status === 'ready') {
+                statusDisplay = booking.returnOption ? `Ready for ${booking.returnOption === 'delivery' ? 'delivery (+R15)' : 'collection'}` : 'Ready - Choose return method';
+            }
+            details.innerHTML = `
+                <p class="text-lg"><strong><i class="fas fa-user mr-1 icon-blue animate-icon"></i>Name:</strong> ${booking.fullName}</p>
+                <p class="text-lg"><strong><i class="fas fa-phone mr-1 icon-blue animate-icon"></i>Phone:</strong> ${booking.phoneNumber}</p>
+                <p class="text-lg"><strong><i class="fas fa-cogs mr-1 icon-blue animate-icon"></i>Service:</strong> ${booking.serviceType} - R${booking.price}</p>
+                <p class="text-lg"><strong><i class="fas fa-truck mr-1 icon-blue animate-icon"></i>Delivery:</strong> ${booking.deliveryOption === 'home' ? 'Home collection (+R15)' : 'Bring to store'}</p>
+                ${booking.address ? `<p class="text-lg"><strong><i class="fas fa-map-marker-alt mr-1 icon-blue animate-icon"></i>Address:</strong> ${booking.address}</p>` : ''}
+                <p class="text-lg"><strong><i class="fas fa-calendar mr-1 icon-blue animate-icon"></i>Preferred Date:</strong> ${booking.preferredDate}</p>
+                <p class="text-lg"><strong><i class="fas fa-info-circle mr-1 icon-blue animate-icon"></i>Status:</strong> ${statusDisplay}</p>
+            `;
+            modal.style.display = 'flex';
+            document.querySelector('#bookingModal button').focus();
+        }
+
+        function closeModal() {
+            document.getElementById('bookingModal').style.display = 'none';
+        }
+
+        function forgotPassword() {
+            const email = prompt('Please enter your email address:');
+            if (!email) {
+                alert('Email is required to reset password.');
+                return;
+            }
+            const sanitizedEmail = sanitizeInput(email.trim());
+            if (!validateEmail(sanitizedEmail)) {
+                alert('Please enter a valid email address.');
+                return;
+            }
+            const user = users.find(user => user.username === sanitizedEmail);
+            if (!user) {
+                alert('No account found with this email address.');
+                return;
+            }
+            const newPassword = generatePassword();
+            user.password = hashPassword(newPassword);
+            localStorage.setItem('users', JSON.stringify(users));
+            alert(`Your new password is: ${newPassword}\nPlease use this to log in and change it later.`);
+            console.log(`Password reset for ${sanitizedEmail}. New password: ${newPassword}`);
+            showLogin(sanitizedEmail);
+        }
+
+        function register(event) {
+            event.preventDefault();
+            clearErrors();
+            const fullName = sanitizeInput(document.getElementById('regFullName').value.trim());
+            const username = sanitizeInput(document.getElementById('regUsername').value.trim());
+            const phone = sanitizeInput(document.getElementById('regPhone').value.trim());
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+            const captcha = document.getElementById('captcha').value;
+
+            let valid = true;
+
+            if (captcha != 5) {
+                showError('captcha', 'Incorrect CAPTCHA answer');
+                valid = false;
+            }
+            if (!validateName(fullName)) {
+                showError('regFullName', 'Please enter a valid name (2-50 characters, letters only)');
+                valid = false;
+            }
+            if (!validateEmail(username)) {
+                showError('regUsername', 'Please enter a valid email address');
+                valid = false;
+            }
+            if (users.find(user => user.username === username)) {
+                showError('regUsername', 'Email already registered');
+                valid = false;
+            }
+            if (users.find(user => user.phone === phone)) {
+                showError('regPhone', 'Phone number already registered');
+                valid = false;
+            }
+            if (!validatePhone(phone)) {
+                showError('regPhone', 'Please enter a valid phone number (10-15 digits)');
+                valid = false;
+            }
+            if (!validatePassword(password)) {
+                showError('regPassword', 'Password must be at least 8 characters with 1 uppercase and 1 number');
+                valid = false;
+            }
+            if (password !== confirmPassword) {
+                showError('regConfirmPassword', 'Passwords do not match');
+                valid = false;
+            }
+
+            if (!valid) return;
+
+            users.push({
+                fullName,
+                username,
+                phone,
+                password: hashPassword(password),
+                role: 'customer'
+            });
+            localStorage.setItem('users', JSON.stringify(users));
+            loyaltyPoints[username] = 0;
+            localStorage.setItem('loyaltyPoints', JSON.stringify(loyaltyPoints));
+            document.getElementById('registerForm').reset();
+            document.getElementById('registerSuccess').classList.remove('hidden');
+            showLogin(username);
+            console.log(`Email sent to ${username}: Registration successful`);
+        }
+
+        function login(event) {
+            event.preventDefault();
+            clearErrors();
+            const role = document.querySelector('input[name="role"]:checked').value;
+            const username = sanitizeInput(document.getElementById('loginUsername').value.trim());
+            const password = document.getElementById('loginPassword').value;
+            const captcha = document.getElementById('loginCaptcha').value;
+
+            if (captcha != 9) {
+                showError('loginCaptcha', 'Incorrect CAPTCHA answer');
+                return;
+            }
+            if (!validateEmail(username)) {
+                showError('loginUsername', 'Please enter a valid email address');
+                return;
+            }
+
+            if (role === 'admin') {
+                const user = users.find(user => user.username === username && user.password === hashPassword(password) && user.role === 'admin');
+                if (user || (username === 'admin@bigfive.com' && password === 'Admin1234')) {
+                    currentUser = {
+                        username,
+                        role: 'admin'
+                    };
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    alert('Admin login successful!');
+                    showAdminPanel();
+                    document.getElementById('loginForm').reset();
+                } else {
+                    showError('loginPassword', 'Invalid admin credentials');
+                }
+            } else {
+                const user = users.find(user => user.username === username && user.password === hashPassword(password));
+                if (user) {
+                    currentUser = user;
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    alert('Login successful!');
+                    showCustomerDashboard();
+                    document.getElementById('loginForm').reset();
+                } else {
+                    showError('loginPassword', 'Invalid email or password');
+                }
+            }
+        }
+
+        function updateProfile(event) {
+            event.preventDefault();
+            clearErrors();
+            const fullName = sanitizeInput(document.getElementById('profileFullName').value.trim());
+            const phone = sanitizeInput(document.getElementById('profilePhone').value.trim());
+
+            let valid = true;
+
+            if (!validateName(fullName)) {
+                showError('profileFullName', 'Please enter a valid name (2-50 characters, letters only)');
+                valid = false;
+            }
+            if (!validatePhone(phone)) {
+                showError('profilePhone', 'Please enter a valid phone number (10-15 digits)');
+                valid = false;
+            }
+            if (users.find(user => user.phone === phone && user.username !== currentUser.username)) {
+                showError('profilePhone', 'Phone number already registered');
+                valid = false;
+            }
+
+            if (!valid) return;
+
+            const userIndex = users.findIndex(u => u.username === currentUser.username);
+            if (userIndex !== -1) {
+                users[userIndex].fullName = fullName;
+                users[userIndex].phone = phone;
+                localStorage.setItem('users', JSON.stringify(users));
+                currentUser.fullName = fullName;
+                currentUser.phone = phone;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                alert('Profile updated successfully!');
+                showCustomerDashboard();
+            }
+        }
+
+        function bookService(event) {
+            event.preventDefault();
+            clearErrors();
+            const fullName = sanitizeInput(document.getElementById('fullName').value.trim());
+            const phoneNumber = sanitizeInput(document.getElementById('phoneNumber').value.trim());
+            const serviceType = document.getElementById('serviceType').value;
+            const deliveryOption = document.querySelector('input[name="deliveryOption"]:checked').value;
+            const address = deliveryOption === 'home' ? sanitizeInput(document.getElementById('address').value.trim()) : '';
+            const preferredDate = document.getElementById('preferredDate').value;
+            const currentTime = new Date();
+            const day = currentTime.getDay();
+            const hour = currentTime.getHours();
+
+            let valid = true;
+
+            if (!validateName(fullName)) {
+                showError('fullName', 'Please enter a valid name (2-50 characters, letters only)');
+                valid = false;
+            }
+            if (!validatePhone(phoneNumber)) {
+                showError('phoneNumber', 'Please enter a valid phone number (10-15 digits)');
+                valid = false;
+            }
+            if (deliveryOption === 'home') {
+                if (!address) {
+                    showError('address', 'Please enter your address');
+                    valid = false;
+                } else if (!validateAddress(address)) {
+                    showError('address', 'Please enter a valid address (at least 10 characters)');
+                    valid = false;
+                }
+            }
+            if (!preferredDate) {
+                showError('preferredDate', 'Please select a preferred date');
+                valid = false;
+            } else {
+                const selectedDate = new Date(preferredDate);
+                if (selectedDate.getDay() === 0 || selectedDate.getDay() === 6) {
+                    showError('preferredDate', 'Bookings not available on weekends');
+                    valid = false;
+                }
+                const bookingsOnDate = bookings.filter(b => b.preferredDate === preferredDate).length;
+                if (bookingsOnDate >= 10) {
+                    showError('preferredDate', 'No available slots on this date');
+                    valid = false;
+                }
+            }
+            if (day === 0 || day === 6 || hour < 10 || hour >= 16) {
+                alert('Bookings can only be submitted Monday to Friday, 10 AM to 4 PM. Your request will be queued.');
+            }
+
+            if (!valid) return;
+
+            const servicePrice = prices[serviceType];
+            const extra = deliveryOption === 'home' ? 15 : 0;
+            const totalPrice = servicePrice + extra;
+
+            const booking = {
+                id: Date.now().toString(),
+                fullName,
+                phoneNumber,
+                serviceType,
+                price: totalPrice,
+                deliveryOption,
+                address,
+                preferredDate,
+                date: currentTime.toLocaleString(),
+                user: currentUser.username,
+                status: 'pending'
+            };
+            bookings.push(booking);
+            localStorage.setItem('bookings', JSON.stringify(bookings));
+            loyaltyPoints[currentUser.username] = (loyaltyPoints[currentUser.username] || 0) + Math.floor(totalPrice / 10);
+            localStorage.setItem('loyaltyPoints', JSON.stringify(loyaltyPoints));
+            document.getElementById('loyaltyPoints').textContent = loyaltyPoints[currentUser.username];
+            alert(`Booking successful! Service: ${serviceType} for R${totalPrice}. Earned ${Math.floor(totalPrice / 10)} loyalty points.`);
+            console.log(`Email sent to ${currentUser.username}: Booking confirmed for ${serviceType}`);
+            showModal(booking);
+            document.getElementById('bookingForm').reset();
+            document.getElementById('fullName').value = currentUser.fullName;
+            document.getElementById('phoneNumber').value = currentUser.phone;
+            document.querySelector('input[name="deliveryOption"][value="store"]').checked = true;
+            document.getElementById('addressSection').classList.add('hidden');
+            displayUserBookings();
+        }
+
+        function updateBookingStatus(bookingId, newStatus) {
+            const booking = bookings.find(b => b.id === bookingId);
+            if (booking) {
+                booking.status = newStatus;
+                localStorage.setItem('bookings', JSON.stringify(bookings));
+                displayBookings();
+                displayAnalytics();
+                displayUserBookings();
+                console.log(`Email sent to ${booking.user}: Booking status updated to ${newStatus}`);
+            }
+        }
+
+        function markAsReady(bookingId) {
+            const booking = bookings.find(b => b.id === bookingId);
+            if (booking && booking.status === 'pending') {
+                booking.status = 'ready';
+                localStorage.setItem('bookings', JSON.stringify(bookings));
+                displayBookings();
+                displayAnalytics();
+                displayUserBookings();
+                console.log(`Email sent to ${booking.user}: Shoes are ready. Please choose return option in your dashboard.`);
+                alert(`Booking marked as ready.`);
+            } else {
+                alert('Booking must be in pending status to mark as ready.');
+            }
+        }
+
+        function chooseReturnOption(bookingId, returnOption) {
+            const booking = bookings.find(b => b.id === bookingId);
+            if (booking && booking.status === 'ready' && !booking.returnOption) {
+                if (returnOption === 'delivery') {
+                    let address = booking.address;
+                    if (!address) {
+                        address = prompt('Please enter your delivery address:');
+                        if (!address || !validateAddress(sanitizeInput(address.trim()))) {
+                            alert('Please enter a valid address (at least 10 characters).');
+                            return;
+                        }
+                        booking.address = sanitizeInput(address.trim());
+                    }
+                    booking.price += 15;
+                    loyaltyPoints[currentUser.username] = (loyaltyPoints[currentUser.username] || 0) + Math.floor(15 / 10);
+                    localStorage.setItem('loyaltyPoints', JSON.stringify(loyaltyPoints));
+                    document.getElementById('loyaltyPoints').textContent = loyaltyPoints[currentUser.username];
+                }
+                booking.returnOption = returnOption;
+                localStorage.setItem('bookings', JSON.stringify(bookings));
+                displayUserBookings();
+                displayBookings();
+                displayAnalytics();
+                console.log(`Email sent to ${booking.user}: Return option set to ${returnOption === 'delivery' ? 'delivery (+R15)' : 'collection'}`);
+                alert(`Return option set to ${returnOption === 'delivery' ? 'delivery (+R15)' : 'collection'}.`);
+            }
+        }
+
+        function deleteBooking(bookingId) {
+            bookings = bookings.filter(booking => booking.id !== bookingId);
+            localStorage.setItem('bookings', JSON.stringify(bookings));
+            displayBookings();
+            displayAnalytics();
+            displayUserBookings();
+        }
+
+        function displayUserBookings() {
+            const bookingsList = document.getElementById('user-bookings-list');
+            bookingsList.innerHTML = '';
+            const userBookings = bookings.filter(b => b.user === currentUser.username);
+            if (userBookings.length === 0) {
+                bookingsList.innerHTML = '<p class="text-gray-600 flex items-center text-lg"><i class="fas fa-info-circle mr-2 icon-blue animate-icon"></i>No bookings yet.</p>';
+                return;
+            }
+            userBookings.forEach(booking => {
+                let statusDisplay = booking.status;
+                if (booking.status === 'ready') {
+                    statusDisplay = booking.returnOption ? `Ready for ${booking.returnOption === 'delivery' ? 'delivery (+R15)' : 'collection'}` : 'Ready - Choose return method';
+                }
+                const bookingDiv = document.createElement('div');
+                bookingDiv.className = 'border p-6 rounded-2xl bg-white shadow-md';
+                bookingDiv.innerHTML = `
+                    <p class="text-lg flex items-center"><strong><i class="fas fa-user mr-1 icon-blue animate-icon"></i>Name:</strong> ${booking.fullName}</p>
+                    <p class="text-lg flex items-center"><strong><i class="fas fa-phone mr-1 icon-blue animate-icon"></i>Phone:</strong> ${booking.phoneNumber}</p>
+                    <p class="text-lg flex items-center"><strong><i class="fas fa-cogs mr-1 icon-blue animate-icon"></i>Service:</strong> ${booking.serviceType} - R${booking.price}</p>
+                    <p class="text-lg flex items-center"><strong><i class="fas fa-truck mr-1 icon-blue animate-icon"></i>Delivery:</strong> ${booking.deliveryOption === 'home' ? 'Home collection (+R15)' : 'Bring to store'}</p>
+                    ${booking.address ? `<p class="text-lg flex items-center"><strong><i class="fas fa-map-marker-alt mr-1 icon-blue animate-icon"></i>Address:</strong> ${booking.address}</p>` : ''}
+                    <p class="text-lg flex items-center"><strong><i class="fas fa-calendar mr-1 icon-blue animate-icon"></i>Preferred Date:</strong> ${booking.preferredDate}</p>
+                    <p class="text-lg flex items-center"><strong><i class="fas fa-clock mr-1 icon-blue animate-icon"></i>Booked On:</strong> ${booking.date}</p>
+                    <p class="text-lg flex items-center"><strong><i class="fas fa-info-circle mr-1 icon-blue animate-icon"></i>Status:</strong> ${statusDisplay}</p>
+                `;
+                if (booking.status === 'ready' && !booking.returnOption) {
+                    const buttonsDiv = document.createElement('div');
+                    buttonsDiv.className = 'flex space-x-4 mt-4';
+                    buttonsDiv.innerHTML = `
+                        <button onclick="chooseReturnOption('${booking.id}', 'collection')" class="bg-blue-500 text-white px-4 py-2 rounded-lg text-lg shadow-md flex items-center" aria-label="Choose Collection"><i class="fas fa-store mr-1 icon-blue animate-icon"></i>Collect at Store</button>
+                        <button onclick="chooseReturnOption('${booking.id}', 'delivery')" class="bg-green-500 text-white px-4 py-2 rounded-lg text-lg shadow-md flex items-center" aria-label="Choose Delivery"><i class="fas fa-truck mr-1 icon-blue animate-icon"></i>Deliver to Me (+R15)</button>
+                    `;
+                    bookingDiv.appendChild(buttonsDiv);
+                }
+                bookingsList.appendChild(bookingDiv);
+            });
+        }
+
+        function displayBookings() {
+            const bookingsList = document.getElementById('bookings-list');
+            bookingsList.innerHTML = '';
+            bookings.forEach(booking => {
+                let statusDisplay = booking.status;
+                if (booking.status === 'ready') {
+                    statusDisplay = booking.returnOption ? `Ready for ${booking.returnOption === 'delivery' ? 'delivery (+R15)' : 'collection'}` : 'Ready - Awaiting return choice';
+                }
+                const bookingDiv = document.createElement('div');
+                bookingDiv.className = 'border p-6 rounded-2xl bg-white shadow-md flex justify-between items-start';
+                bookingDiv.innerHTML = `
+                    <div>
+                        <p class="text-lg flex items-center"><strong><i class="fas fa-user mr-1 icon-blue animate-icon"></i>Name:</strong> ${booking.fullName}</p>
+                        <p class="text-lg flex items-center"><strong><i class="fas fa-phone mr-1 icon-blue animate-icon"></i>Phone:</strong> ${booking.phoneNumber}</p>
+                        <p class="text-lg flex items-center"><strong><i class="fas fa-cogs mr-1 icon-blue animate-icon"></i>Service:</strong> ${booking.serviceType} - R${booking.price}</p>
+                        <p class="text-lg flex items-center"><strong><i class="fas fa-truck mr-1 icon-blue animate-icon"></i>Delivery:</strong> ${booking.deliveryOption === 'home' ? 'Home collection (+R15)' : 'Bring to store'}</p>
+                        ${booking.address ? `<p class="text-lg flex items-center"><strong><i class="fas fa-map-marker-alt mr-1 icon-blue animate-icon"></i>Address:</strong> ${booking.address}</p>` : ''}
+                        <p class="text-lg flex items-center"><strong><i class="fas fa-calendar mr-1 icon-blue animate-icon"></i>Preferred Date:</strong> ${booking.preferredDate}</p>
+                        <p class="text-lg flex items-center"><strong><i class="fas fa-clock mr-1 icon-blue animate-icon"></i>Booked On:</strong> ${booking.date}</p>
+                        <p class="text-lg flex items-center"><strong><i class="fas fa-user mr-1 icon-blue animate-icon"></i>User:</strong> ${booking.user}</p>
+                        <p class="text-lg flex items-center"><strong><i class="fas fa-info-circle mr-1 icon-blue animate-icon"></i>Status:</strong> ${statusDisplay}</p>
+                    </div>
+                    <div class="flex flex-col space-y-3">
+                        <button onclick="markAsReady('${booking.id}')" class="bg-green-500 text-white px-4 py-2 rounded-lg text-lg shadow-md flex items-center" aria-label="Mark as Ready"><i class="fas fa-check-double mr-1 icon-blue animate-icon"></i>Mark as Ready</button>
+                        <button onclick="updateBookingStatus('${booking.id}', 'cancelled')" class="bg-yellow-500 text-white px-4 py-2 rounded-lg text-lg shadow-md flex items-center" aria-label="Mark as Cancelled"><i class="fas fa-times mr-1 icon-blue animate-icon"></i>Mark Cancelled</button>
+                        <button onclick="deleteBooking('${booking.id}')" class="bg-red-600 text-white px-4 py-2 rounded-lg text-lg shadow-md flex items-center" aria-label="Delete Booking"><i class="fas fa-trash mr-1 icon-red animate-icon"></i>Delete</button>
+                    </div>
+                `;
+                bookingsList.appendChild(bookingDiv);
+            });
+        }
+
+        function displayAnalytics() {
+            const totalBookings = bookings.length;
+            const totalRevenue = bookings.reduce((sum, b) => sum + (b.price || 0), 0);
+            document.getElementById('total-bookings').innerHTML = `<i class="fas fa-calendar mr-1 icon-blue animate-icon"></i>Total Bookings: ${totalBookings}`;
+            document.getElementById('total-revenue').innerHTML = `<i class="fas fa-dollar-sign mr-1 icon-blue animate-icon"></i>Total Revenue: R${totalRevenue}`;
+
+            const serviceCounts = {
+                "Basic Cleaning": bookings.filter(b => b.serviceType === "Basic Cleaning").length,
+                "Premium Cleaning": bookings.filter(b => b.serviceType === "Premium Cleaning").length,
+                "Restoration": bookings.filter(b => b.serviceType === "Restoration").length
+            };
+            const ctx = document.getElementById('bookingChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(serviceCounts),
+                    datasets: [{
+                        label: 'Bookings by Service Type',
+                        data: Object.values(serviceCounts),
+                        backgroundColor: ['#3b82f6', '#10b981', '#f43f5e'],
+                        borderColor: ['#1e40af', '#047857', '#be123c'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: true
+                        }
+                    }
+                }
+            });
+
+            const revenueByDate = {};
+            bookings.forEach(b => {
+                const date = b.preferredDate;
+                revenueByDate[date] = (revenueByDate[date] || 0) + b.price;
+            });
+            const ctxTrend = document.getElementById('revenueTrendChart').getContext('2d');
+            new Chart(ctxTrend, {
+                type: 'line',
+                data: {
+                    labels: Object.keys(revenueByDate).sort(),
+                    datasets: [{
+                        label: 'Revenue by Date',
+                        data: Object.values(revenueByDate),
+                        borderColor: '#3b82f6',
+                        fill: false
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: true
+                        }
+                    }
+                }
+            });
+        }
+
+        function downloadBookingsCSV() {
+            let csvContent = "data:text/csv;charset=utf-8,";
+            csvContent += "ID,Full Name,Phone,Service,Price,Delivery Option,Address,Preferred Date,Booked On,User,Status,Return Option\n";
+            bookings.forEach(booking => {
+                csvContent += `${booking.id},${booking.fullName},${booking.phoneNumber},${booking.serviceType},${booking.price},${booking.deliveryOption},${booking.address},${booking.preferredDate},${booking.date},${booking.user},${booking.status},${booking.returnOption || ''}\n`;
+            });
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "bookings.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function downloadAnalyticsPDF() {
+            const totalBookings = bookings.length;
+            const totalRevenue = bookings.reduce((sum, b) => sum + (b.price || 0), 0);
+            const serviceCounts = {
+                "Basic Cleaning": bookings.filter(b => b.serviceType === "Basic Cleaning").length,
+                "Premium Cleaning": bookings.filter(b => b.serviceType === "Premium Cleaning").length,
+                "Restoration": bookings.filter(b => b.serviceType === "Restoration").length
+            };
+            let pdfContent = "data:text/plain;charset=utf-8,";
+            pdfContent += "Big Five Shoes Analytics Report\n\n";
+            pdfContent += `Total Bookings: ${totalBookings}\n`;
+            pdfContent += `Total Revenue: R${totalRevenue}\n`;
+            pdfContent += `Bookings by Service Type:\n`;
+            for (const [service, count] of Object.entries(serviceCounts)) {
+                pdfContent += `  ${service}: ${count}\n`;
+            }
+            const encodedUri = encodeURI(pdfContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "analytics.txt");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            console.log('Analytics PDF download simulated');
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            clearTimeout(sessionTimeout);
+            document.removeEventListener('mousemove', resetSessionTimeout);
+            document.removeEventListener('keypress', resetSessionTimeout);
+            showLogin();
+        }
+
+        function triggerScrollAnimations() {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            elements.forEach(element => observer.observe(element));
+        }
+
+        // Check for existing session
+        const storedUser = localStorage.getItem('currentUser');
+        if (storedUser) {
+            currentUser = JSON.parse(storedUser);
+            if (currentUser.role === 'admin') {
+                showAdminPanel();
+            } else {
+                showCustomerDashboard();
+            }
+        }
+
+        // Initialize language, carousel, and scroll animations
+        setLanguage('en');
+        startCarousel();
+        triggerScrollAnimations();
+
+        // Toggle address section based on delivery option
+        document.querySelectorAll('input[name="deliveryOption"]').forEach(radio => {
+            radio.addEventListener('change', () => {
+                document.getElementById('addressSection').classList.toggle('hidden', radio.value !== 'home');
+            });
+        });
+    </script>
+</body>
+
+</html>
